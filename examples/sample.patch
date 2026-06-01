@@ -1,0 +1,20 @@
+diff --git a/src/auth/session.py b/src/auth/session.py
+index 1111111..2222222 100644
+--- a/src/auth/session.py
++++ b/src/auth/session.py
+@@ -1,4 +1,8 @@
+ def create_session(user):
+-    return {"user": user.id}
++    if not user.active:
++        raise ValueError("inactive user")
++    return {
++        "user": user.id,
++        "scope": "default",
++    }
+diff --git a/requirements.txt b/requirements.txt
+index 3333333..4444444 100644
+--- a/requirements.txt
++++ b/requirements.txt
+@@ -1 +1 @@
+-requests==2.31.0
++requests==2.32.3

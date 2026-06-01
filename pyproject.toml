@@ -1,0 +1,27 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "review-sentinel"
+version = "0.1.0"
+description = "Local pull-request review checklists for open-source maintainers"
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+authors = [{ name = "Open Source Maintainers" }]
+keywords = ["github", "pull-request", "review", "maintainers", "open-source"]
+classifiers = [
+  "Development Status :: 3 - Alpha",
+  "Environment :: Console",
+  "License :: OSI Approved :: MIT License",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.11",
+  "Topic :: Software Development :: Quality Assurance",
+]
+
+[project.scripts]
+review-sentinel = "review_sentinel.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
